@@ -15,7 +15,8 @@
   bar.id = 'syncBar';
   bar.innerHTML = '<span id="syncStatus">Cloud sync: signed out</span> ' +
     '<input id="syncEmail" type="email" placeholder="you@example.com" style="max-width:220px;display:inline-block"> ' +
-    '<button id="syncSignIn" class="small">Email me a sign-in link</button>' +
+    '<button id="syncSignIn" class="small">Email me a sign-in link</button> ' +
+    '<button id="syncGoogle" class="secondary small">Sign in with Google</button>' +
     '<button id="syncSignOut" class="secondary small" style="display:none">Sign out</button>';
   const anchor = document.querySelector('.notice');
   anchor.parentNode.insertBefore(bar, anchor.nextSibling);
@@ -67,12 +68,17 @@
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
     status(error ? 'sign-in failed: ' + error.message : 'check your email for the sign-in link');
   };
+  $$('syncGoogle').onclick = async () => {
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
+    if (error) status('Google sign-in failed: ' + error.message);
+  };
   $$('syncSignOut').onclick = async () => { await sb.auth.signOut(); };
 
   sb.auth.onAuthStateChange(async (_evt, session) => {
     user = session?.user || null;
     $$('syncSignOut').style.display = user ? '' : 'none';
     $$('syncSignIn').style.display = user ? 'none' : '';
+    $$('syncGoogle').style.display = user ? 'none' : '';
     $$('syncEmail').style.display = user ? 'none' : 'inline-block';
     if (user) { status('signed in as ' + user.email); await pull(); logEvent('session', 'app opened'); showAdmin(); }
     else status('signed out');
