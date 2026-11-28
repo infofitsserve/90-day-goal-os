@@ -7,4 +7,6 @@
 - [x] Excel workbook companion is included with matching tracker sheets and formulas.
 - [x] Admin panel records local session, tab, save, network, and activity events and exports telemetry CSV.
 - [x] Optional Supabase sync + server-side usage events (see README.md).
-- [ ] Apply migration to the chosen Supabase project and publish via GitHub Pages.
+- [x] Supabase project infofitsserve-90-day-goal-os created and migration applied.
+- [x] GitHub repo, Pages and Supabase live.
+- [x] Role library, KRA cards, process/SLA, roadmap, performance, per-section AI assistant.

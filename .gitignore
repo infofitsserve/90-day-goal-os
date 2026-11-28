@@ -1,5 +1,6 @@
-_site/
-.env
-.env.*
 .DS_Store
 node_modules/
+.env
+.env.*
+_site/
+supabase/.temp/
